@@ -1,60 +1,43 @@
 # FirstApp
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.1.
+A training-commerce demo built with Angular. It covers the customer flow from browsing the course catalogue to checkout and order history, with separate administration and user-management screens.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- Training catalogue with search, cart and checkout
+- Order list and order details
+- Registration and sign-in against a local mock API
+- Administration and user screens guarded by a client-side Angular route guard
 
-```bash
-ng serve
-```
+This is a training project, not a production storefront. Checkout does not process a real payment. The mock API and client-side authentication are not a security boundary; do not enter real credentials or customer data.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Tech stack
 
-## Code scaffolding
+Angular 21, TypeScript, Bootstrap 5, RxJS, JSON Server and Vitest.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Local setup
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Use Node.js 22.12+ on the 22.x line, or Node.js 24+. The Angular CLI lockfile also supports Node.js 20.19+ on the 20.x line.
 
 ```bash
-ng generate --help
+npm ci
+npm run dev
 ```
 
-## Building
+Open [the Angular app](http://localhost:4200/). The `dev` script starts Angular and JSON Server together. The mock API watches [db.json](db.json) on port 3000; changes made in the demo can update that file. To start the processes separately, use `npm start` and `npm run api` in different terminals.
 
-To build the project run:
+## Build and tests
 
 ```bash
-ng build
+npm run build
+npm test -- --watch=false
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+The build writes to `dist/`. Unit tests use Angular's Vitest runner. No end-to-end suite is configured in the repository.
 
-## Running unit tests
+## Project structure
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-# first-app-angular
+- [src/app/components/](src/app/components/): catalogue, authentication, cart, checkout, orders and administration
+- [src/app/services/](src/app/services/): state and calls to the mock API
+- [src/app/app.routes.ts](src/app/app.routes.ts): entry points and routes
+- [db.json](db.json): local fixture collections
